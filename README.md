@@ -68,7 +68,7 @@ Testergebnisse.
 - **Reproduzierbar** – Compose-Dateien, Skripte und Provisioning statt manueller
   Klicks.
 - **Automatisierte Prüfungen** – GitHub Actions prüft Tests, Compose- und
-  Syntaxfehler sowie Image-Builds, wo die Umgebung es zulässt.
+  Syntaxfehler, Image-Builds und lokale Doku-Links, wo die Umgebung es zulässt.
 
 ## Aktueller Fokus
 
