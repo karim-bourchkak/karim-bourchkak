@@ -53,10 +53,10 @@ Testergebnisse.
 |---|---|---|
 | **[Site-to-Site-IPsec-VPN](https://github.com/karim-bourchkak/Site-to-Site-IPsec-VPN)** | Cisco Packet Tracer, IKEv1/ESP, Crypto Maps | Bidirektionaler Tunnel, T1–T7 bestanden |
 | **[Enterprise-LAN-Segmentation-ACL-Security](https://github.com/karim-bourchkak/Enterprise-LAN-Segmentation-ACL-Security)** | VLAN, 802.1Q, Router-on-a-Stick, Extended ACLs | Segmentierung umgesetzt, ACL-Lücke behoben und geprüft |
-| **[Windows-Server-2022-Domain-Controller](https://github.com/karim-bourchkak/Windows-Server-2022-Domain-Controller)** | Active Directory, DNS, Dienste, GPO | T1–T11 mit realen VM-Screenshots |
-| **[Linux-Server-Hardening-and-Security](https://github.com/karim-bourchkak/Linux-Server-Hardening-and-Security)** | Ubuntu, SSH-Schlüssel, UFW, Fail2ban | 22 OK / 0 WARN / 0 FAIL |
+| **[Windows-Server-2022-Domain-Controller](https://github.com/karim-bourchkak/Windows-Server-2022-Domain-Controller)** | Active Directory, DNS, Dienste | T1–T11 mit realen VM-Screenshots, CI-Syntaxprüfung |
+| **[Linux-Server-Hardening-and-Security](https://github.com/karim-bourchkak/Linux-Server-Hardening-and-Security)** | Ubuntu, SSH-Schlüssel, UFW, Fail2ban | 22 OK / 0 WARN / 0 FAIL, CI grün |
 | **[Network-Vulnerability-Assessment-SSH-Migration](https://github.com/karim-bourchkak/Network-Vulnerability-Assessment-SSH-Migration)** | Cisco IOS, Telnet-Risiko, SSHv2 | Telnet blockiert, SSHv2 aktiv, 11 Tests |
-| **[Docker-Monitoring-Stack](https://github.com/karim-bourchkak/Docker-Monitoring-Stack)** | Docker Compose, Prometheus, Grafana, nginx, MySQL | 7 Container, 11 Tests, 4/4 Ziele, Alert FIRING |
+| **[Docker-Monitoring-Stack](https://github.com/karim-bourchkak/Docker-Monitoring-Stack)** | Docker Compose, Prometheus, Grafana, nginx, MySQL | 7 Container, 12 Tests, 4/4 Ziele, Alert FIRING, CI |
 
 ## Arbeitsweise
 
@@ -67,12 +67,14 @@ Testergebnisse.
   werden.
 - **Reproduzierbar** – Compose-Dateien, Skripte und Provisioning statt manueller
   Klicks.
+- **Automatisierte Prüfungen** – GitHub Actions prüft Tests, Compose- und
+  Syntaxfehler sowie Image-Builds, wo die Umgebung es zulässt.
 
 ## Aktueller Fokus
 
-Ich vertiefe Docker und Monitoring (CI, Alertmanager, TLS) und arbeite
-weiter an Linux-Härtung und Cisco-Netzwerken. Die nächsten Schritte sind
-Automatisierung und sichere Betriebsabläufe.
+Ich vertiefe Docker und Monitoring (Alertmanager, TLS, Integrationstests) und
+arbeite weiter an Linux-Härtung und Cisco-Netzwerken. Die nächsten Schritte
+sind sichere Betriebsabläufe und mehr Automatisierung.
 
 ## Kontakt
 
