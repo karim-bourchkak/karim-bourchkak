@@ -56,7 +56,7 @@ Testergebnisse.
 | **[Windows-Server-2022-Domain-Controller](https://github.com/karim-bourchkak/Windows-Server-2022-Domain-Controller)** | Active Directory, DNS, Dienste | T1–T11 mit realen VM-Screenshots, CI-Syntaxprüfung |
 | **[Linux-Server-Hardening-and-Security](https://github.com/karim-bourchkak/Linux-Server-Hardening-and-Security)** | Ubuntu, SSH-Schlüssel, UFW, Fail2ban | 22 OK / 0 WARN / 0 FAIL, CI grün |
 | **[Network-Vulnerability-Assessment-SSH-Migration](https://github.com/karim-bourchkak/Network-Vulnerability-Assessment-SSH-Migration)** | Cisco IOS, Telnet-Risiko, SSHv2 | Telnet blockiert, SSHv2 aktiv, 11 Tests |
-| **[Docker-Monitoring-Stack](https://github.com/karim-bourchkak/Docker-Monitoring-Stack)** | Docker Compose, Prometheus, Grafana, nginx, MySQL | 7 Container, 12 Tests, 4/4 Ziele, Alert FIRING, CI |
+| **[Docker-Monitoring-Stack](https://github.com/karim-bourchkak/Docker-Monitoring-Stack)** | Docker Compose, Prometheus, Grafana, Alertmanager, nginx, MySQL | 9 Container, 12 Tests, 4/4 Ziele, TLS + Basic Auth, Alarm per Webhook, CI |
 
 ## Arbeitsweise
 
@@ -74,7 +74,8 @@ Testergebnisse.
 
 Ich vertiefe Docker und Monitoring (Alertmanager, TLS, Integrationstests) und
 arbeite weiter an Linux-Härtung und Cisco-Netzwerken. Die nächsten Schritte
-sind sichere Betriebsabläufe und mehr Automatisierung.
+sind echte Benachrichtigungskanäle, verwaltete Zertifikate und mehr
+Automatisierung.
 
 ## Kontakt
 
