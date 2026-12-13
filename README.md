@@ -81,6 +81,8 @@ sind sichere Betriebsabläufe und mehr Automatisierung.
 Der beste Weg, mich zu erreichen, ist GitHub:
 [github.com/karim-bourchkak](https://github.com/karim-bourchkak)
 
+E-Mail: [bourchkakk@gmail.com](mailto:bourchkakk@gmail.com)
+
 ---
 
 <sub>Stand: Dezember 2026 · Alle Projektangaben sind durch die verlinkten
