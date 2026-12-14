@@ -6,6 +6,8 @@
 
 <p>Netzwerke · Windows &amp; Linux · Docker &amp; Monitoring</p>
 
+<p><a href="README.en.md">English version</a></p>
+
 [![Doku-Check](https://github.com/karim-bourchkak/karim-bourchkak/actions/workflows/docs-check.yml/badge.svg)](https://github.com/karim-bourchkak/karim-bourchkak/actions/workflows/docs-check.yml)
 
 </div>

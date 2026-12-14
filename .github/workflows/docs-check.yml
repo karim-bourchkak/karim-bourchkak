@@ -20,18 +20,21 @@ jobs:
 
       - name: Alle sechs Projekt-Links vorhanden
         run: |
-          for repo in \
-            Site-to-Site-IPsec-VPN \
-            Enterprise-LAN-Segmentation-ACL-Security \
-            Windows-Server-2022-Domain-Controller \
-            Linux-Server-Hardening-and-Security \
-            Network-Vulnerability-Assessment-SSH-Migration \
-            Docker-Monitoring-Stack; do
-            if ! grep -q "karim-bourchkak/$repo" README.md; then
-              echo "FEHLT: $repo"
-              exit 1
-            fi
-            echo "OK: $repo"
+          for file in README.md README.en.md; do
+            echo "== $file =="
+            for repo in \
+              Site-to-Site-IPsec-VPN \
+              Enterprise-LAN-Segmentation-ACL-Security \
+              Windows-Server-2022-Domain-Controller \
+              Linux-Server-Hardening-and-Security \
+              Network-Vulnerability-Assessment-SSH-Migration \
+              Docker-Monitoring-Stack; do
+              if ! grep -q "karim-bourchkak/$repo" "$file"; then
+                echo "FEHLT in $file: $repo"
+                exit 1
+              fi
+              echo "OK: $repo"
+            done
           done
 
       - name: Verlinkte Ziele und relative Pfade prüfen
@@ -43,41 +46,44 @@ jobs:
           import urllib.request
           from pathlib import Path
 
-          text = Path("README.md").read_text(encoding="utf-8")
-          targets = re.findall(r"\]\(([^)\s]+)\)", text)
           errors = []
 
-          for target in sorted(set(targets)):
-              if target.startswith("mailto:"):
-                  continue
-              if "/actions/workflows/" in target:
-                  # Badge und Workflow-Seite erzeugt GitHub selbst; sie sind
-                  # beim allerersten Lauf noch nicht erreichbar.
-                  print(f"SKIP {target}")
-                  continue
-              if target.startswith(("http://", "https://")):
-                  request = urllib.request.Request(
-                      target, method="HEAD", headers={"User-Agent": "doku-check"}
-                  )
-                  try:
-                      with urllib.request.urlopen(request, timeout=20) as response:
-                          status = response.status
-                  except urllib.error.HTTPError as error:
-                      status = error.code
-                  except Exception as error:  # noqa: BLE001
-                      errors.append(f"{target}: {error}")
-                      continue
-                  print(f"{status} {target}")
-                  if status >= 400:
-                      errors.append(f"{target}: HTTP {status}")
-                  continue
+          for name in ("README.md", "README.en.md"):
+              print(f"== {name} ==")
+              text = Path(name).read_text(encoding="utf-8")
+              targets = re.findall(r"\]\(([^)\s]+)\)", text)
 
-              path = target.split("#", 1)[0]
-              if path and not Path(path).exists():
-                  print(f"FEHLT {target}")
-                  errors.append(f"{target}: Datei nicht gefunden")
-                  continue
-              print(f"OK {target}")
+              for target in sorted(set(targets)):
+                  if target.startswith("mailto:"):
+                      continue
+                  if "/actions/workflows/" in target:
+                      # Badge und Workflow-Seite erzeugt GitHub selbst; sie sind
+                      # beim allerersten Lauf noch nicht erreichbar.
+                      print(f"SKIP {target}")
+                      continue
+                  if target.startswith(("http://", "https://")):
+                      request = urllib.request.Request(
+                          target, method="HEAD", headers={"User-Agent": "doku-check"}
+                      )
+                      try:
+                          with urllib.request.urlopen(request, timeout=20) as response:
+                              status = response.status
+                      except urllib.error.HTTPError as error:
+                          status = error.code
+                      except Exception as error:  # noqa: BLE001
+                          errors.append(f"{name}: {target}: {error}")
+                          continue
+                      print(f"{status} {target}")
+                      if status >= 400:
+                          errors.append(f"{name}: {target}: HTTP {status}")
+                      continue
+
+                  path = target.split("#", 1)[0]
+                  if path and not Path(path).exists():
+                      print(f"FEHLT {target}")
+                      errors.append(f"{name}: {target}: Datei nicht gefunden")
+                      continue
+                  print(f"OK {target}")
 
           if errors:
               print("\nFehler:")
